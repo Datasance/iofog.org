@@ -79,7 +79,6 @@ components:
       - { file: docs/controlplane/controlplane-crd.md, from: '^(apiVersion: iofog\.org/v3) +# datasance\.com/v3 for the Datasance build$', to: '$1' }
   ai-inference-onnx:
     edits:
-      - { file: README.md, from: '^\[!\[(?:Engine|Dashboard) \(Datasance\)\][^\n]*\n', to: '' }
       - { file: README.md, from: '^\*\*Upstream:\*\* (\[[^\]]+\]\([^)]+\)) · \*\*Datasance distribution:\*\*[^\n]*$', to: '**Source:** $1' }
       - { file: README.md, from: '^\| Image \| Eclipse \| Datasance \| Who pulls it \|\n\|---\|---\|---\|---\|', to: "| Image | Name | Who pulls it |\n|---|---|---|" }
       - { file: README.md, from: '^(\| [A-Za-z ]+ \| `ghcr\.io/eclipse-iofog/[^`]+` \|) `ghcr\.io/datasance/[^`]+` \|', to: '$1' }
@@ -93,6 +92,9 @@ components:
 edits:
   # docs-lint switches in the component repos: tooling notes, not page text.
   - { from: '^<!-- docs-lint-disable[^\n]*-->\n', to: '' }
+  # README badge rows (CI status, scorecard, image names): GitHub decoration, and each
+  # badge is a request to a third-party host from the reader's browser.
+  - { from: '^(?:\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)[ \t]*)+\n', to: '' }
 
 names:
   - [https://docs.datasance.com/reference/, /docs/reference/]
