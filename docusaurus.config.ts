@@ -86,6 +86,7 @@ const config: Config = {
       },
     ],
   ],
+  plugins: ['./src/plugins/no-redoc-logo'],
   themes: [
     [
       '@easyops-cn/docusaurus-search-local',
